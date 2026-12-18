@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Profile - Bheril L. Manongas</title>
+    <style>
+        :root {
+            --ink: #0f294a;
+            --accent: #1d6fe5;
+            --accent-dark: #124b9e;
+            --accent-soft: #eef5ff;
+            --border-blue: #c7dcfb;
+            --bg: #dcebfa;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(180deg, #cfe3f8 0%, var(--bg) 100%);
+            color: var(--ink);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            margin: 0;
+            padding: 30px 20px;
+            box-sizing: border-box;
+        }
+
+        .profile-card {
+            background-color: #f9fcff;
+            padding: 30px;
+            border-radius: 14px;
+            border: 1px solid var(--border-blue);
+            box-shadow: 0 8px 24px rgba(18, 75, 158, 0.14);
+            max-width: 750px;
+            width: 100%;
+        }
+
+        header h1 {
+            margin: 0 0 20px;
+            font-size: 1.4rem;
+            color: var(--accent-dark);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            border-bottom: 2px solid var(--border-blue);
+            padding-bottom: 10px;
+        }
+
+     
+        .block {
+            text-align: left;
+            background-color: var(--accent-soft);
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 1px solid var(--border-blue);
+            border-left: 5px solid var(--accent);
+        }
+
+        .block h2 {
+            font-size: 1.25rem;
+            margin-top: 0;
+            margin-bottom: 14px;
+            color: var(--accent-dark);
+        }
+
+        .block p {
+            margin: 8px 0 0;
+            line-height: 1.5;
+            color: var(--ink);
+        }
+
+        .details-layout {
+            display: flex;
+            align-items: center;
+            gap: 24px;
+            flex-wrap: wrap;
+        }
+
+        .profile-img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 50%;
+            border: 4px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(29, 111, 229, 0.25);
+            flex-shrink: 0;
+        }
+
+        .details-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            flex: 1;
+            min-width: 240px;
+        }
+
+        .details-list li {
+            padding: 7px 0;
+            border-bottom: 1px solid var(--border-blue);
+        }
+
+        .details-list li strong {
+            color: var(--accent-dark);
+        }
+
+        .details-list li:last-child {
+            border-bottom: none;
+        }
+
+        .sub-block {
+            background-color: #ffffff;
+            border: 1px solid var(--border-blue);
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 14px;
+        }
+
+        .sub-block h3 {
+            margin: 0 0 10px;
+            font-size: 1.05rem;
+            color: var(--accent-dark);
+        }
+
+        .code-box {
+            margin: 0;
+            background-color: #0b1f3a;
+            color: #e6f1ff;
+            padding: 16px;
+            border-radius: 6px;
+            border: 2px solid var(--accent);
+            overflow-x: auto;
+            font-family: Consolas, Monaco, 'Courier New', monospace;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .solution-img {
+            max-width: 100%;
+            border: 2px solid var(--accent);
+            border-radius: 6px;
+            display: block;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+
+<body>
+    <main class="profile-card">
+        <header>
+            <h1>Profile</h1>
+        </header>
+
+        <section class="block">
+            <h2>Student Personal Details</h2>
+            <div class="details-layout">
+                <img class="profile-img"
+                    src="https://i.postimg.cc/yYv2fHdH/e3b480b4-c15a-47bd-b160-6ddc9f24f105.jpg"
+                    alt="Profile Picture of Bheril L. Manongas">
+
+                <ul class="details-list">
+                    <li><strong>Name:</strong> Bheril L. Manongas </li>
+                    <li><strong>Age:</strong> 18 years old</li>
+                    <li><strong>Birthday:</strong> March 8, 2008 </li>
+                    <li><strong>Occupation:</strong> Student </li>
+                    <li><strong>Interests:</strong> Music, Reading, Gaming</li>
+                    <li><strong>Address:</strong> P-7, Lower Lamac, Oroquieta City, Misamis Occidental, Philippines</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="block">
+            <h2>Assigned Problem</h2>
+            <p>A coach records the points scored by 10 players. Create a program that analyzes the points and counts how many players scored 20 or above.</p>
+        </section>
+
+      
+        <section class="block">
+            <h2>Solution</h2>
+
+            <div class="sub-block">
+                <h3>Source Code</h3>
+                <pre class="code-box"><code>#include &lt;stdio.h&gt;
+
+int main() {
+    int points[10];
+    int total = 0, highest, lowest;
+    int target = 20;
+    int count = 0, i;
+    float average;
+
+    for (i = 0; i &lt; 10; i++) {
+        printf("Enter points scored by player %d: ", i + 1);
+        scanf("%d", &amp;points[i]);
+    }
+
+    highest = points[0];
+    lowest = points[0];
+
+    for (i = 0; i &lt; 10; i++) {
+        total = total + points[i];
+
+        if (points[i] &gt; highest) {
+            highest = points[i];
+        }
+        if (points[i] &lt; lowest) {
+            lowest = points[i];
+        }
+        if (points[i] &gt;= target) {
+            count++;
+        }
+    }
+
+    average = (float) total / 10;
+
+    printf("\n--- Player Points Analysis ---\n");
+    for (i = 0; i &lt; 10; i++) {
+        printf("Player %d: %d points\n", i + 1, points[i]);
+    }
+    printf("\nTotal points: %d\n", total);
+    printf("Average points: %.2f\n", average);
+    printf("Highest points: %d\n", highest);
+    printf("Lowest points: %d\n", lowest);
+    printf("Players who scored %d or above: %d\n", target, count);
+
+    return 0;
+}</code></pre>
+            </div>
+
+            <div class="sub-block">
+                <h3>Program Output</h3>
+                <img class="solution-img"
+                    src="https://i.postimg.cc/5t3zznpd/Screenshot-2026-12-18-184731.png"
+                    alt="Program output showing the count of players">
+            </div>
+        </section>
+    </main>
+</body>
+
+</html>
